@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Product;
+use App\Models\Category;
+use App\Models\Order;
+
+class DashboardController extends Controller
+{
+    public function index()
+    {
+        $totalProducts = Product::count();
+        $totalCategories = Category::count();
+        $totalOrders = Order::count();
+
+        $latestProducts = Product::latest()->take(5)->get();
+        $latestOrders = Order::latest()->take(5)->get();
+
+        return view('admin.dashboard', compact(
+            'totalProducts',
+            'totalCategories',
+            'totalOrders',
+            'latestProducts',
+            'latestOrders'
+        ));
+    }
+}
